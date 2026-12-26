@@ -4,7 +4,8 @@ const XMLToJson = () => {
   const [xmlInput, setXmlInput] = useState("");
   const [jsonOutput, setJsonOutput] = useState("");
 
-  const handleConvert = () => {
+  const handleConvert = (e) => {
+    e.preventDefault();
     try {
       const parser = new XMLParser();
       const result = parser.parse(xmlInput);
@@ -14,16 +15,18 @@ const XMLToJson = () => {
       console.log(error);
     }
   };
-
+  
   return (
     <div>
       <h1>XML to JSON</h1>
-      <textarea
-        placeholder="Type your XML here..."
-        value={xmlInput}
-        onChange={(e) => setXmlInput(e.target.value)}
-      ></textarea>
-      <button onClick={handleConvert}>Convert</button>
+      <form onSubmit={handleConvert}>
+        <textarea
+          placeholder="Type your XML here..."
+          value={xmlInput}
+          onChange={(e) => setXmlInput(e.target.value)}
+        ></textarea>
+        <input type="submit" value="Convert" />
+      </form>
       <pre>{jsonOutput}</pre>
     </div>
   );
